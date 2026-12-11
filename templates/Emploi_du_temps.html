@@ -1,15 +1,306 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon emploi du temps</title>
 
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F4F7FC;
+            color: #172554;
+        }
+
+        header {
+            background: #0A4091;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        .navigation {
+            background: white;
+            padding: 13px 25px;
+            display: flex;
+            gap: 25px;
+            border-bottom: 1px solid #d5dce8;
+        }
+
+        .navigation a {
+            color: #172554;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .navigation a.active {
+            color: #0A4091;
+            border-bottom: 3px solid #0A4091;
+            padding-bottom: 10px;
+        }
+
+        main {
+            padding: 25px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .titre-planning {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .titre-planning h1 {
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .semaine {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .planning {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+        }
+
+        .defilement {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: 65px repeat(5, minmax(135px, 1fr));
+            grid-template-rows: 45px repeat(20, 40px);
+            min-width: 800px;
+            position: relative;
+            border-top: 1px solid #aeb8c7;
+            border-left: 1px solid #aeb8c7;
+        }
+
+        .entete-jour {
+            background: #e8eef8;
+            color: #0A4091;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid #aeb8c7;
+            border-bottom: 2px solid #0A4091;
+            font-size: 14px;
+        }
+
+        .heure {
+            grid-column: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding-right: 7px;
+            padding-top: 2px;
+            font-size: 11px;
+            color: #475569;
+            border-right: 1px solid #aeb8c7;
+            background: white;
+        }
+
+        .case-vide {
+            background: #e1e3e6;
+            border-right: 1px solid #9ca3af;
+            border-bottom: 1px solid #9ca3af;
+        }
+
+        /* Blocs de cours à insérer avec Python */
+
+        .cours {
+            position: relative;
+            z-index: 2;
+            margin: 2px;
+            padding: 8px 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 11px;
+            color: #172554;
+            border: 2px solid rgba(10, 64, 145, 0.25);
+            overflow: hidden;
+        }
+
+        .cours h3 {
+            font-size: 11px;
+            margin: 4px 0;
+            text-transform: uppercase;
+        }
+
+        .cours p {
+            margin: 2px 0;
+        }
+
+        .mention {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            color: #b4233b;
+            font-weight: bold;
+            font-size: 10px;
+            padding: 2px;
+            border-bottom: 1px solid #d1d5db;
+        }
+
+        .rose { background: #d99b9b; }
+        .jaune { background: #e8d879; }
+        .bleu { background: #83c2d5; }
+        .vert { background: #a9c5a0; }
+        .violet { background: #c49bb2; }
+
+        .retour {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #FF2E93;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .retour:hover {
+            background: #e51d7d;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 15px 10px;
+            }
+
+            .titre-planning h1 {
+                font-size: 21px;
+            }
+
+            .planning {
+                padding: 8px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <header>
-        <a href="main.html">Accueil</a>
+        <h2>Mon établissement</h2>
+        <a href="parametre.html">Mon espace personnel</a>
     </header>
+
+    <nav class="navigation">
+        <a href="#" class="active">Emploi du temps</a>
+    </nav>
+
+    <main>
+
+        <div class="titre-planning">
+            <h1>Mon emploi du temps</h1>
+        </div>
+
+        <section class="planning">
+
+            <div class="defilement">
+
+                <div class="grille">
+
+                    <!-- Jours de la semaine -->
+
+                    <div class="entete-jour" style="grid-column: 2; grid-row: 1;">Lundi</div>
+                    <div class="entete-jour" style="grid-column: 3; grid-row: 1;">Mardi</div>
+                    <div class="entete-jour" style="grid-column: 4; grid-row: 1;">Mercredi</div>
+                    <div class="entete-jour" style="grid-column: 5; grid-row: 1;">Jeudi</div>
+                    <div class="entete-jour" style="grid-column: 6; grid-row: 1;">Vendredi</div>
+
+                    <!-- Horaires : une ligne représente 30 minutes -->
+
+                    <div class="heure" style="grid-row: 2 / span 2;">08h30</div>
+                    <div class="heure" style="grid-row: 4 / span 2;">09h30</div>
+                    <div class="heure" style="grid-row: 6 / span 2;">10h30</div>
+                    <div class="heure" style="grid-row: 8 / span 2;">11h30</div>
+                    <div class="heure" style="grid-row: 10 / span 2;">12h30</div>
+                    <div class="heure" style="grid-row: 12 / span 2;">13h30</div>
+                    <div class="heure" style="grid-row: 14 / span 2;">14h30</div>
+                    <div class="heure" style="grid-row: 16 / span 2;">15h30</div>
+                    <div class="heure" style="grid-row: 18 / span 2;">16h30</div>
+
+                    <!-- Cases vides : 20 demi-heures par jour -->
+
+                    <div class="case-vide" style="grid-column: 2; grid-row: 2 / 20;"></div>
+                    <div class="case-vide" style="grid-column: 3; grid-row: 2 / 20;"></div>
+                    <div class="case-vide" style="grid-column: 4; grid-row: 2 / 20;"></div>
+                    <div class="case-vide" style="grid-column: 5; grid-row: 2 / 20;"></div>
+                    <div class="case-vide" style="grid-column: 6; grid-row: 2 / 20;"></div>
+
+                    <!--
+                        ZONE DE GÉNÉRATION PYTHON
+
+                        Les cours pourront être ajoutés ici.
+                        Chaque ligne de grille représente 30 minutes.
+
+                        Exemple de placement :
+                        - grid-column: 2 = lundi
+                        - grid-column: 3 = mardi
+                        - grid-row: 2 = 08h30
+                        - grid-row: 4 = 09h30
+
+                        Un cours de 1h utilise 2 lignes.
+                        Un cours de 1h30 utilise 3 lignes.
+
+                        Aucun cours n'est prérempli.
+                    -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <a href="main.html" class="retour">
+            ← Retour à l'accueil
+        </a>
+
+    </main>
 
 </body>
 </html>
