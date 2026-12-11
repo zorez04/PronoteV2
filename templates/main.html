@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <title>Page test main</title>
+
+    <style>
+         
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F4F7FC;
+            color: #172554;
+        }
+
+        header {
+            background-color: #0A4091;
+            color: white;
+            padding: 30px 50px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 20px;
+        }
+
+        .contenu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .carte {
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: 0.3s ease;
+        }
+
+        .carte:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+        }
+
+        .carte h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #0A4091;
+        }
+
+        .carte p {
+            color: #64748B;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .carte button {
+            background-color: #FF2E93;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .carte button:hover {
+            background-color: #FF2E93;
+        }
+
+        .carte button a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 25px;
+            }
+
+            main {
+                margin: 30px auto;
+            }
+
+            .carte {
+                padding: 25px;
+            }
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mon etablissement</h1>
+    </header>
+
+    <main>
+
+        <section class="contenu">
+
+            <div class="carte">
+                <h3>Notes</h3>
+                <p>Consultez vos notes et vos resultats.</p>
+                <button><a href="Note.html">Acceder aux notes</a></button>
+            </div>
+
+            <div class="carte">
+                <h3>Emploi du temps</h3>
+                <p>Consultez votre emploi du temps.</p>
+                <button><a href="Emploi_du_temps.html">Voir mon emploi du temps</a></button>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
