@@ -15,11 +15,11 @@
         body {
             font-family: Arial, sans-serif;
             background-color: #F4F7FC;
-            color: #172554;
+            color: #0B1F4B;
         }
 
         header {
-            background-color: #0A4091;
+            background-color: #0B1F4B;
             color: white;
             padding: 18px 30px;
             display: flex;
@@ -118,6 +118,48 @@
             }
         }
 
+        .footer {
+        background: #0B1F4B;
+        color: white;
+        margin-top: 50px;
+        padding-top: 30px;
+        }
+
+        .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        padding: 0 20px 30px;
+        }
+
+        .footer-section h3 {
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+        }
+
+        .footer-section p {
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+        }
+
+        .footer-section a {
+        color: rgb(255, 255, 255);
+        text-decoration: none;
+        }
+
+        .footer-section a:hover {
+        text-decoration: underline;
+        }
+
+        .footer-bottom {
+        text-align: center;
+        padding: 15px;
+        background: #0B1F4B;
+        font-size: 0.85rem;
+        }
+
 
     </style>
 </head>
@@ -156,5 +198,26 @@
 
     </main>
 
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Lycée André Theuriet</h3>
+                <p>42 rue Duplessis</p>
+                <p>86400 Civray</p>
+                <p>France</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📞 05 49 87 00 09</p>
+                <p>✉️  ce.0860009t@ac-poitiers.fr-</p>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Lycée André Theuriet - Tous droits réservés</p>
+        </div>
+
+    </footer>
 </body>
 </html>
