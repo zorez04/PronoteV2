@@ -21,14 +21,29 @@
         header {
             background-color: #0B1F4B;
             color: white;
-            padding: 30px 50px;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
         }
 
         header h1 {
             font-size: 28px;
             font-weight: 600;
+            margin: 0;
         }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
 
         main {
             max-width: 1100px;
@@ -153,7 +168,9 @@
 
     <header>
         <h1>Mon etablissement</h1>
+        <a href="parametre.html">Mon espace personnel</a>
     </header>
+
 
     <main>
 
@@ -169,6 +186,12 @@
                 <h3>Emploi du temps</h3>
                 <p>Consultez votre emploi du temps.</p>
                 <button><a href="Emploi_du_temps.html">Voir mon emploi du temps</a></button>
+            </div>
+
+            <div class="carte">
+                <h3>Cahier de textes</h3>
+                <p>Consultez votre cahier de textes.</p>
+                <button><a href="Cahier_de_textes.html">Voir mon cahier de textes</a></button>
             </div>
 
         </section>

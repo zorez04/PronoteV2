@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <title>parametre</title>
+
+    <style>
+         
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F4F7FC;
+            color: #172554;
+        }
+
+        header {
+            background-color: #0A4091;
+            color: white;
+            padding: 30px 50px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+
+        .navigation a {
+            color: #172554;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .navigation a.active {
+            color: #0A4091;
+            border-bottom: 3px solid #0A4091;
+            padding-bottom: 10px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 70px auto;
+            padding: 20px;
+        }
+
+        .contenu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .carte {
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: 0.3s ease;
+        }
+
+        .carte:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+        }
+
+        .carte h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #0A4091;
+        }
+
+        .carte p {
+            color: #64748B;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .carte button {
+            background-color: #FF2E93;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .carte button:hover {
+            background-color: #FF2E93;
+        }
+
+        .carte button a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 25px;
+            }
+
+            main {
+                margin: 30px auto;
+            }
+
+            .carte {
+                padding: 25px;
+            }
+        }
+        
+        .retour {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #FF2E93;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .retour:hover {
+            background: #e51d7d;
+            transform: translateY(-2px);
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mon etablissement</h1>
+    </header>
+
+    <nav class="navigation">
+        <a href="#" class="active">Mon espace personnel</a>
+    </nav>
+
+    <main>
+        <h3> langue </h3>
+        <select name="langue" id="langue">
+            <option value="">Veuillez choisir votre langue </option>
+            <option value="1">Français </option>
+            <option value="2">Anglais </option>
+            <option value="3">Espagnol </option>
+            <option value="4">Allemand </option>
+        </select>
+    </main>
+
+    <a href="main.html" class="retour">
+        ← Retour à l'accueil
+    </a>
+
+
+</body>
+</html>
